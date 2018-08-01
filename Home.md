@@ -5,4 +5,4 @@
 3. [Open Refine](Open-Refine)
 4. [Making the Most of MarcEdit Integration with OCLC APIs](MarcEdit-Integration)
 5. [Exporting MARC Data with Collection Manager](Exporting-MARC-Data-with-Collection-Manager)
-
+6. [MARC Code Libraries](MARC libraries in different programming languages)
