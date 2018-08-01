@@ -8,8 +8,8 @@
 [FILE_MARC](https://github.com/pear/File_MARC)
 
 ## Node.js
-https://github.com/afronkin/node-marcrecord
-https://github.com/petuomin/marc-record-js
+* https://github.com/afronkin/node-marcrecord
+* https://github.com/petuomin/marc-record-js
 
 ## Java
 [MARC4J](https://github.com/marc4j/marc4j)
@@ -20,5 +20,6 @@ https://github.com/petuomin/marc-record-js
 ## Perl 5
 [MARC::Record](https://metacpan.org/pod/MARC::Record)
 
-## Example Usage
-https://opensource.com/article/17/4/bit-about-marc-handlers
+## Other Resources
+* https://wiki.code4lib.org/Working_with_MARC
+* https://opensource.com/article/17/4/bit-about-marc-handlers
