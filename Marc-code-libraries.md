@@ -1,15 +1,24 @@
-## Python - PyMarc
+## Python
+[PyMarc](https://github.com/edsu/pymarc)
 
-## Ruby MARC
+## Ruby 
+[Ruby-MARC](https://github.com/ruby-marc/ruby-marc)
 
-## PHP - FILE_MARC
+## PHP 
+[FILE_MARC](https://github.com/pear/File_MARC)
 
-## Node.js - Working with MARC in Node.js
+## Node.js
+https://github.com/afronkin/node-marcrecord
+https://github.com/petuomin/marc-record-js
 
-## Java - MARC4J
+## Java
+[MARC4J](https://github.com/marc4j/marc4j)
 
-## C# - CSharp_MARC
+## C#
+[CSharp_MARC](https://github.com/frozen-solid/CSharp_MARC)
 
-## Perl 5: MARC::Record
+## Perl 5
+[MARC::Record](https://metacpan.org/pod/MARC::Record)
 
+## Example Usage
 https://opensource.com/article/17/4/bit-about-marc-handlers
