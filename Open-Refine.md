@@ -1,9 +1,9 @@
 ## Find Alternative ISBNs
 ### Load spreadsheet data
 
-Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In my case, I used an Excel file on my local computer that I navigated to and selected. OpenRefine will offer a preview of the data.
+Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
 
-If you like what you see, you can use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
+If you like what you see, use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
 
 ### Fetch data from WorldCat
 
@@ -49,13 +49,17 @@ https://github.com/OpenRefine/OpenRefine/wiki/General-Refine-Expression-Language
 
 ### Load spreadsheet data
 
+Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
+
+If you like what you see, use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
+
 ### Fetch Data from WorldCat
 
 ### Parse the Data returned
 
 On the column with the fetched data, “Edit Column -> Add column based on this column.” Name it "OCLC Numbers" Add the following expression get all the unique OCLC Numbers in the results
 
-join(uniques(forEach(value.split("<oclcdcs>"), v, v.partition("<oclcterms:recordIdentifier>")[2].partition("</oclcterms:recordIdentifier>")[0])), ",")
+`join(uniques(forEach(value.split("<oclcdcs>"), v, v.partition("<oclcterms:recordIdentifier>")[2].partition("</oclcterms:recordIdentifier>")[0])), ",")`
 
 On the column with the fetched data, “Edit Column -> Add column based on this column.” Name it "Count of OCLC Numbers". Add the following expression to count the number of OCLC Numbers
 
@@ -63,8 +67,10 @@ On the column with the fetched data, “Edit Column -> Add column based on this 
 
 ## Get Current OCLC Numbers
 
-
 ### Load spreadsheet data
+Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
+
+If you like what you see, use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
 
 ### Get an Access Token
 
@@ -73,9 +79,9 @@ On the column with the fetched data, “Edit Column -> Add column based on this 
 3. Enter your WSKey, secret, principal ID, and principal ID namespace (IDNS). 
 (You can find out more about how to get a principal ID and principal IDNS by reading the User Level Authentication and Authorization page.)
 4. For the prompted URL, fill in the following:
-* authenticatingInstitutionID: your library’s registry ID
-* contextInstitutionID: your library’s registry ID
-* scopes: WorldCatMetadataAPI (the ID(s) for the service you want to access)
+  * authenticatingInstitutionID: your library’s registry ID
+  * contextInstitutionID: your library’s registry ID
+  * scopes: WorldCatMetadataAPI (the ID(s) for the service you want to access)
 5. Click the “Send the Request” button. 
 6. Look at the JSON response, and find the value labeled “access_token.” This will look something like: tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR.
 
@@ -90,21 +96,22 @@ This is done by adding a column to Fetch by URL.
 Put your Access Token in the “Authorization” field of your “Fetch by URL” operation.
 
 This will return a response that looks like the following:
-
-`{`
-  `"entry": [`
-    `{`
-      `"requestedOclcNumber": "2416076",`
-      `"currentOclcNumber": "24991049",`
-      `"httpStatusCode": "HTTP 200 OK",`
-      `"id": "http://worldcat.org/oclc/24991049",`
-      `"institution": "OCPSB"`
-    `}`
-  `],`
-  `"startIndex": 1,`
-  `"totalResults": 1,`
-  `"itemsPerPage": 1`
-`}`
+```
+{
+  "entry": [
+    {
+      "requestedOclcNumber": "2416076",
+      "currentOclcNumber": "24991049",
+      "httpStatusCode": "HTTP 200 OK",
+      "id": "http://worldcat.org/oclc/24991049",
+      "institution": "OCPSB"
+    }
+  ],
+  "startIndex": 1,
+  "totalResults": 1,
+  "itemsPerPage": 1
+}
+```
 
 ### Parse the Data Returned
 
@@ -113,6 +120,11 @@ Now we want to add a new column named "Current OCLC Number". The contents of thi
 `value.parseJson().entry[0].currentOclcNumber`
 
 ## Checking if Holdings are Set
+
+### Load spreadsheet data
+Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
+
+If you like what you see, use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
 
 ### Get an Access Token
 
@@ -126,13 +138,15 @@ Now we want to add a new column named "Current OCLC Number". The contents of thi
 
 Add a new column, named "Holding set?", based on parsing the data in the fetched response.
 
-`{`
-  `"requestedOclcNumber": "2416076",`
-  `"currentOclcNumber": "24991049",`
-  `"isHoldingSet": false,`
-  `"id": "http://worldcat.org/oclc/24991049",`
-  `"institution": "OCPSB"`
-`}`
+```
+{
+  "requestedOclcNumber": "2416076",
+  "currentOclcNumber": "24991049",
+  "isHoldingSet": false,
+  "id": "http://worldcat.org/oclc/24991049",
+  "institution": "OCPSB"
+}
+```
 
 The following snippet parses the data.
 
@@ -140,8 +154,8 @@ The following snippet parses the data.
 
 This single API request actually returns both
 
-    the current OCLC number in the field currentOclcNumber, and
-    whether or not the library has holdings set in the field isHoldingSet.
+* the current OCLC number in the field currentOclcNumber, and
+* whether or not the library has holdings set in the field isHoldingSet.
 
 Based on the data we can create a spreadsheet of current OCLC Numbers and whether or not holdings are set.
 
