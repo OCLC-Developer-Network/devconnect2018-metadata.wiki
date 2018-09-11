@@ -1,16 +1,11 @@
 ## Find Alternative ISBNs
-### Steps
-1. Load data from spreadsheet format into OpenRefine.
-2. Fetch related data from WorldCat.
-3. Parse the data returned from WorldCat for each query into a comma separated list of related ISBNs.
-
-### Loading my spreadsheet data
+### Load spreadsheet data
 
 Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In my case, I used an Excel file on my local computer that I navigated to and selected. OpenRefine will offer a preview of the data.
 
 If you like what you see, you can use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
 
-### Step 2: Fetching data from WorldCat
+### Fetch data from WorldCat
 
 For each ISBN in my spreadsheet, I want to:
 
@@ -25,11 +20,9 @@ Name the column ISBNFetch and input the following:
 "http://www.worldcat.org/webservices/catalog/search/sru?wskey={myAPIKey}&query=srw.bn=" 
 + value + "&recordSchema=info%3Asrw%2Fschema%2F1%2Fdc&frbrGrouping=off"
 
-Then click “OK.” You’ll need to wait while OpenRefine makes the API calls and adds a new column with the API responses for each request.
+Then click “OK.” Wait while OpenRefine makes the API calls and adds a new column with the API responses for each request.
 
-Step 3: Parsing the data returned to get ISBNs
-
-Now that I’ve got the data back, I need to parse it and put it in a useful format in a column. This requires me to
+### Parse the data returned to get ISBNs
 
 * look in each record in the result set for all the ISBN values, and
 * create a list of unique ISBNs that are related to the one I passed in my query.
@@ -61,17 +54,11 @@ https://github.com/OpenRefine/OpenRefine/wiki/General-Refine-Expression-Language
 
 ### Parse the Data returned
 
-I can also extract the OCLC numbers using similar steps. Once again, I’m going to the “ISBNFetch” column and “Edit Column -> Add column based on this column.” I’m using a slightly different expression this time.
+On the column with the fetched data, “Edit Column -> Add column based on this column.” Name it "OCLC Numbers" Add the following expression get all the unique OCLC Numbers in the results
 
 join(uniques(forEach(value.split("<oclcdcs>"), v, v.partition("<oclcterms:recordIdentifier>")[2].partition("</oclcterms:recordIdentifier>")[0])), ",")
 
-Now I have a list of all the possible OCLC numbers for records that might match the ISBN. I can even return a count of these using the following expression:
-
-forEach(value.split("<oclcdcs>"), v, v.partition("<oclcterms:recordIdentifier>")[2].partition("</oclcterms: recordIdentifier>")[0])
-
-The key difference with this expression is that it takes each <oclcdcs> element and extracts out the oclcterms:recordIdentifier elements within.
-
-I’m not interested in the actual number, but only how many matches exist, I can return a count with this expression:
+On the column with the fetched data, “Edit Column -> Add column based on this column.” Name it "Count of OCLC Numbers". Add the following expression to count the number of OCLC Numbers
 
 uniques(forEach(value.split("<oclcdcs>"), v, v.partition("<oclcterms:recordIdentifier>")[2].partition("</oclcterms:recordIdentifier>")[0])).length()
 
@@ -82,20 +69,16 @@ uniques(forEach(value.split("<oclcdcs>"), v, v.partition("<oclcterms:recordIdent
 
 ### Get an Access Token
 
-How do you obtain a valid Access Token if you don’t know how to write code? The easiest way is by using OCLC’s API Explorer.
-
-    Go to the DevNet page for OAuth, ClientCredentialGrant GetToken.
-    Choose “Use my credentials.”
-    Enter your WSKey, secret, principal ID, and principal ID namespace (IDNS).
-    (You can find out more about how to get a principal ID and principal IDNS by reading the User Level Authentication and Authorization page.)
-    For the prompted URL, fill in the following:
-        authenticatingInstitutionID: your library’s registry ID
-        contextInstitutionID: your library’s registry ID
-        scopes: WorldCatMetadataAPI (the ID(s) for the service you want to access)
-    Click the “Send the Request” button.
-    Look at the JSON response, and find the value labeled “access_token.” This will look something like: tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR.
-
-Now you’ve got a valid Access Token that is good for 20 minutes. You can use this token in OpenRefine by putting it in the “Authorization” field of your “Fetch by URL” operation.
+1. Go to the OCLC API Explorer page for OAuth, ClientCredentialGrant GetToken.
+2. Choose “Use my credentials.”
+3. Enter your WSKey, secret, principal ID, and principal ID namespace (IDNS). 
+(You can find out more about how to get a principal ID and principal IDNS by reading the User Level Authentication and Authorization page.)
+4. For the prompted URL, fill in the following:
+* authenticatingInstitutionID: your library’s registry ID
+* contextInstitutionID: your library’s registry ID
+* scopes: WorldCatMetadataAPI (the ID(s) for the service you want to access)
+5. Click the “Send the Request” button. 
+6. Look at the JSON response, and find the value labeled “access_token.” This will look something like: tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR.
 
 ### Make Request to WorldCat Metadata API
 
@@ -104,6 +87,8 @@ Now that you have an Access Token, you need to make a request to the WorldCat Me
 “https://worldcat.org/bib/checkcontrolnumbers?oclcNumbers=” + value
 
 This is done by adding a column to Fetch by URL.
+
+Put your Access Token in the “Authorization” field of your “Fetch by URL” operation.
 
 This will return a response that looks like the following:
 
