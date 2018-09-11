@@ -1,5 +1,5 @@
 ## Find Alternative ISBNs
-### Load spreadsheet data
+### Load data
 
 Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
 
@@ -7,13 +7,7 @@ If you like what you see, use the “Create Project” button to pull the data i
 
 ### Fetch data from WorldCat
 
-For each ISBN in the spreadsheet, we need to:
-
-* make a call to WorldCat Search API;
-* find all the records with this ISBN present, irrespective of FRBR grouping (i.e., don’t de-duplicate); and
-* get the results back in Dublin Core format (this format will be easier than MARC to deal with in OpenRefine).
-
-To do this, add a column that fetches data based on the ISBN column in the dataset. On the column in the “sheet,” that is the ISBN. Use the dropdown to “Edit Column -> Add Column by Fetching URLs.”
+Add a column that fetches data based on the ISBN column in the dataset. On the column in the “sheet,” that is the ISBN. Use the dropdown to “Edit Column -> Add Column by Fetching URLs.”
 
 Name the column ISBNFetch and input the following:
 
@@ -32,7 +26,7 @@ In OpenRefine, this means adding a column based on my “ISBNFetch” column dat
 
 ## Get matching OCLC Numbers
 
-### Load spreadsheet data
+### Load data
 
 Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
 
@@ -58,7 +52,7 @@ On the column with the fetched data, “Edit Column -> Add column based on this 
 
 ## Get Current OCLC Numbers
 
-### Load spreadsheet data
+### Load data
 Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
 
 If you like what you see, use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
@@ -113,7 +107,7 @@ Add a new column named "Current OCLC Number". The contents of this column will b
 
 ## Checking if Holdings are Set
 
-### Load spreadsheet data
+### Load data
 Once you’ve installed OpenRefine and have it running, start a new project by getting data. TSV, CSV, *SV, Excel (.xls and .xlsx), JSON, XML, RDF as XML, and Google Data documents are all supported. In this case, use the sample CSV data in the repository. OpenRefine will offer a preview of the data.
 
 If you like what you see, use the “Create Project” button to pull the data into OpenRefine to work with. Once the data is in OpenRefine, it should look a bit like a spreadsheet.
@@ -131,7 +125,7 @@ If you like what you see, use the “Create Project” button to pull the data i
 6. Look at the JSON response, and find the value labeled “access_token.” This will look something like: tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR.
 
 ### Fetch Data from WorldCat
-“Add a column by fetching URLs” and use the following snippet to create the requests:
+Add a column that fetches data based on the OCLC Number column in the dataset. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add Column by Fetching URLs.” and use the following snippet to create the requests:
 
 `“https://worldcat.org/ih/checkholdings?oclcNumber=”+ value`
 
