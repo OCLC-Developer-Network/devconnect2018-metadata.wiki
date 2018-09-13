@@ -81,7 +81,7 @@ headers={'Authorization': “Bearer tk_123456789”, 'Accept': 'application/json
 try:
     r = requests.delete(request_url, headers=headers)
     r.raise_for_status()
-    return “Holding successfully set”
+    return “Holding successfully removed.”
 except requests.exceptions.HTTPError as err:
-    return “Holding not set. ” + err.response.status_code
+    return “Holding not removed. ” + err.response.status_code
 ```
