@@ -1,79 +1,81 @@
-## Getting the Python authentication library installed
+## Install jython and make it part of your path. 
 
-1. Install Jython and make sure it is part of your path
-2. Clone the repository for the OCLC Python authentication library
-git clone https://github.com/OCLC-Developer-Network/oclc-auth-python.git
-3. Install the library
-sudo jython setup.py install
-4. Install requests
+1. Download Jython 2.7x and install using 'standard' option (setuptools and pip will be installed)
+  
+  * on a Mac Jython is typically installed into your home directory
+  
+```
+/Users/{username}
+```
+
+2. Add the jython2.7x\bin folder to your path
+  
+  * On a Mac open your .bash_profile file (stored in your home directory) and add
+  
+```
+export PATH=/{path_to_jython}/jython2.7.0/bin:$PATH
+```
+
+3. Check to make sure it is working by opening the Terminal and entering
+
+```
+jython -m pip list
+```
+
+You should see a list of python modules which are currently installed
+
+## Get Requests python module installed
+1. Run the following in the command line
 sudo jython pip install requests
 
-This should add the authentication library and the requests python library to the jython site-packages folder and make them available to use.
-
 ## Get an Access Token
+1. Go to the OCLC API Explorer page for OAuth, ClientCredentialGrant GetToken.
+2. Choose “Use my credentials.”
+3. Enter your WSKey, secret, principal ID, and principal ID namespace (IDNS). 
+(You can find out more about how to get a principal ID and principal IDNS by reading the User Level Authentication and Authorization page.)
+4. For the prompted URL, fill in the following:
+  * authenticatingInstitutionID: your library’s registry ID
+  * contextInstitutionID: your library’s registry ID
+  * scopes: WorldCatMetadataAPI (the ID(s) for the service you want to access)
+5. Click the “Send the Request” button. 
+6. Look at the JSON response, and find the value labeled “access_token.” This will look something like: tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR.
+
+## Make a Request to WorldCat Metadata API To Set Holdings
+Add a column that is based on the OCLC Number column in the dataset. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add column based on this column”. Name the column “Set Holding Request”. Set the Language Jython and use the following expression:
 
 ```
 import sys
-sys.path.append('/path_to/jython2.7.0/Lib/site-packages')
-
+sys.path.append('/{path_to_jython}/jython2.7.0/Lib/site-packages')
 import requests
-from authliboclc import wskey, user
 
-key = '{clientID}'
-secret = '{secret}'
-principal_id = '{principalID}'
-principal_idns = '{principalIDNS}'
-authenticating_institution_id = '128807'
+request_url = 'https://worldcat.org/ih/data?oclcNumber=' + value
 
-request_url = 'https://worldcat.org/bib/data/' + value
+headers={'Authorization': “Bearer tk_123456789”, 'Accept': 'application/json'}
 
-my_wskey = wskey.Wskey(
-    key=key,
-    secret=secret,
-    options=None)
-
-my_user = user.User(
-    authenticating_institution_id=authenticating_institution_id,
-    principal_id=principal_id,
-    principal_idns=principal_idns
-)
-
-authorization_header = my_wskey.get_hmac_signature(
-    method='GET',
-    request_url=request_url,
-    options={
-        'user': my_user,
-        'auth_params': None}
-)
-```
-
-## Making the API Call
-
-```
-headers={'Authorization': authorization_header, 'Accept': 'application/json'}
 try:
-r = get(request_url, headers=headers)
-r.raise_for_status()
-print(r.text)
+    r = requests.post(request_url, headers=headers)
+    r.raise_for_status()
+    return “Holding successfully set”
 except requests.exceptions.HTTPError as err:
-    print err
-    sys.exit(1)
+    return “Holding not set. ” + err.response.status_code
 ```
 
-## Parsing the response
-There are two options for parsing the response. 
-* output response as a column of data and then manipulate that data
-* parse the response using Jython code
-
-### Output the response as a column of data
-```
-data = r.json()`
-print(data['entry'])`
-```
-
-### Parse the response using Jython
+## Making the API Call to Unset Holdings
+Add a column that is based on the OCLC Number column in the dataset. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add column based on this column”. Name the column “Remove Holding Request”. Set the Language Jython and use the following expression:
 
 ```
-some python code
+import sys
+sys.path.append('/{path_to_jython}/jython2.7.0/Lib/site-packages')
+import requests
 
+request_url = 'https://worldcat.org/ih/data?oclcNumber=' + value
+
+headers={'Authorization': “Bearer tk_123456789”, 'Accept': 'application/json'}
+
+try:
+    r = requests.delete(request_url, headers=headers)
+    r.raise_for_status()
+    return “Holding successfully set”
+except requests.exceptions.HTTPError as err:
+    return “Holding not set. ” + err.response.status_code
 ```
