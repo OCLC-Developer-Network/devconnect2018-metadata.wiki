@@ -41,7 +41,10 @@ sudo jython pip install requests
 6. Look at the JSON response, and find the value labeled “access_token.” This will look something like: tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR.
 
 ## Make a Request to WorldCat Metadata API To Set Holdings
-Add a column that is based on the OCLC Number column in the dataset. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add column based on this column”. Name the column “Set Holding Request”. Set the Language Jython and use the following expression:
+1. Add a column that is based on the OCLC Number column in the dataset. 
+2. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add column based on this column”. 
+3. Name the column “Set Holding Request”. 
+4. Set the Language Jython and use the following expression:
 
 ```
 import sys
@@ -61,7 +64,10 @@ except requests.exceptions.HTTPError as err:
 ```
 
 ## Making the API Call to Unset Holdings
-Add a column that is based on the OCLC Number column in the dataset. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add column based on this column”. Name the column “Remove Holding Request”. Set the Language Jython and use the following expression:
+1. Add a column that is based on the OCLC Number column in the dataset. 
+2. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add column based on this column”. 
+3. Name the column “Remove Holding Request”. 
+4. Set the Language Jython and use the following expression:
 
 ```
 import sys
