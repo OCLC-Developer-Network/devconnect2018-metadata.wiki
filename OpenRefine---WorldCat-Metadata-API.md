@@ -92,5 +92,3 @@ The response will look like
 Based on the response data column, add a new column, named "Holding set?" with the following snippet to parse the data.
 
 `value.parseJson().entry[0].isHoldingSet`
-
-## Setting/Unsetting Holdings
