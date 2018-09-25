@@ -1,4 +1,4 @@
-## Change Permanant Location
+## Change Permanent Location
 
 ## Add Temporary Location
 
