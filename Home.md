@@ -13,5 +13,8 @@
  - [WMS Collection Management API - Remove Temporary Location](Open-Refine----Shifting-Location---Remove-Temporary-Location)
 3. [Exporting MARC Data with Collection Manager](Exporting-MARC-Data-with-Collection-Manager)
 4. [MARC Code Libraries](Marc-code-libraries)
-5. [Node.js demonstration application with WorldCat Metadata API](node-worldcat-metadata-demo)
+5. Demonstration Code in Node.js
+- [View a Bib Record](https://github.com/OCLC-Developer-Network/devconnect-online-oclc-apis-101)
+- [Extract Bib Data to CSV](https://github.com/OCLC-Developer-Network/devconnect2018-metadata/blob/master/extract_bib_data.js)
+- [Extract LHR Data to CSV](https://github.com/OCLC-Developer-Network/devconnect2018-metadata/blob/master/extract_lhr_data.js)
 
