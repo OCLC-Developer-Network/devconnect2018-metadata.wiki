@@ -63,7 +63,7 @@ Add a column that fetches data based on the ISBN column in the dataset. On the c
 
 Name the column ISBNHoldingFetch and input the following:
 
-`"http://www.worldcat.org/webservices/catalog/search/sru?wskey={myAPIKey}&query=srw.bn=" + value + +AND+srw.li=OCPSB"&recordSchema=info%3Asrw%2Fschema%2F1%2Fdc&frbrGrouping=off"`
+`"http://www.worldcat.org/webservices/catalog/search/sru?wskey={myAPIKey}&query=srw.bn=" + value + "+AND+srw.li=OCPSB&recordSchema=info%3Asrw%2Fschema%2F1%2Fdc&frbrGrouping=off"`
 
 Then click “OK.” Wait while OpenRefine makes the API calls and adds a new column with the API responses for each request. (This checks for holdings of the Sandbox Institution symbol OCPSB. Replace this with the OCLC Symbol of the library whose holding should be checked.)
 
