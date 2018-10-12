@@ -27,7 +27,9 @@ Name the column OCLCNumberFetch and input the following:
 `"https://worldcat.org/bib/checkcontrolnumbers?oclcNumbers=" + value`
 
 Put the word "Bearer" and your Access Token in the “Authorization” header field. Example:
+
 `Bearer tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR`
+
 Put the value "application/json" in the "Accept" header field.
 
 This will return a response that looks like the following:
