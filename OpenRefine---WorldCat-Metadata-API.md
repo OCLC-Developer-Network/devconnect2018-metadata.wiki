@@ -24,9 +24,10 @@ Add a column that fetches data based on the OCLC Number column in the dataset. O
 
 Name the column OCLCNumberFetch and input the following:
 
-`“https://worldcat.org/bib/checkcontrolnumbers?oclcNumbers=” + value`
+`"https://worldcat.org/bib/checkcontrolnumbers?oclcNumbers=" + value`
 
-Put your Access Token in the “Authorization” header field.
+Put the word "Bearer" and your Access Token in the “Authorization” header field. Example:
+`Bearer tk_ruQqgWU2PZsBdkMTq2Po73PCvYxWybJgzlIR`
 Put the value "application/json" in the "Accept" header field.
 
 This will return a response that looks like the following:
@@ -75,7 +76,7 @@ If you like what you see, use the “Create Project” button to pull the data i
 ### Fetch Data from WorldCat
 Add a column that fetches data based on the OCLC Number column in the dataset. On the column in the “sheet,” that is the OCLCNumber. Use the dropdown to “Edit Column -> Add Column by Fetching URLs.” and use the following snippet to create the requests:
 
-`“https://worldcat.org/ih/checkholdings?oclcNumber=”+ value`
+`"https://worldcat.org/ih/checkholdings?oclcNumber="+ value`
 
 The response will look like
 ```
@@ -91,4 +92,4 @@ The response will look like
 ### Parse the Data Returned
 Based on the response data column, add a new column, named "Holding set?" with the following snippet to parse the data.
 
-`value.parseJson().entry[0].isHoldingSet`
+`value.parseJson().isHoldingSet`
