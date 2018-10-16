@@ -28,7 +28,7 @@ sys.path.append('/{path_to_jython}/jython2.7.0/Lib/site-packages')
 import requests
 
 request_url = 'https://circ.sd00.worldcat.org/LHR?q=barcode: ' + value
-headers={'Authorization': “Bearer tk_123456789”, 'Accept': 'application/json'}
+headers={'Authorization': “Bearer tk_123456789”, 'Accept': 'application/atom+json}
 try:
 	r = requests.get(request_url, headers=headers)
 	r.raise_for_status()
@@ -52,14 +52,15 @@ import json
 
 request_url = cells["CopyURL"].value
 
-headers={'Authorization': “Bearer tk_123456789”, 'Accept': 'application/json'} 
+headers={'Authorization': “Bearer tk_123456789”, 'Accept': 'application/atom+json, 'Content-Type': 'application/atom+json'} 
 
 copy = json.loads(value)
-copy['temporaryLocation'][] = null
+if copy['content']['holding'][0]['temporaryLocation']:
+    del copy['content']['holding'][0]['temporaryLocation'][:]
 updated_copy = json.dumps(copy)
 
 try:
-	r = requests.put(request_url, headers=headers, json=updated_copy)
+	r = requests.put(request_url, headers=headers, data=updated_copy)
 	r.raise_for_status()
 	return “Copy successfully updated”
 except requests.exceptions.HTTPError as err:
